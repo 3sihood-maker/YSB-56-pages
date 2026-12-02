@@ -11,20 +11,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="home" data-mode="other">
+<body class="home" data-mode="other" id="top">
+<nav class="topnav" aria-label="Sections">
+  <a class="tn-brand" href="index.html"><img src="thumbs/front-cover.jpg" alt=""> YSB Team Prototype Display</a>
+  <div class="tn-links">
+    <a href="index.html#pages">The 56 pages</a>
+    <a class="tn-other" href="#other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg> Other prototypes · <span data-count="other">0</span></a>
+  </div>
+</nav>
 <div class="home-wrap">
-  <a class="back-home" href="index.html">← All pages</a>
-  <header class="hero">
-    <a href="index.html"><img class="hero-cover" src="thumbs/front-cover.jpg" alt="Youth Sports New Testament cover"></a>
-    <div>
-      <h1>Other<br><span class="hl">Prototypes</span></h1>
-      <div class="sub">YSB Team Prototype Display · ideas beyond a single page</div>
+  <section class="other-section" id="other">
+    <div class="other-head">
+      <h2>Other <span class="hl">prototypes</span> made</h2>
+      <p class="intro">Everything else we've made so far, to look at and learn from. These aren't counted in the 56 pages above. YSB Demo comes first because it's the most recent work.</p>
     </div>
-  </header>
-  <p class="intro">Ideas the team is exploring that aren't tied to one print page, such as menus, journeys and whole-book experiences.</p>
-  <main class="grid" id="grid"></main>
+    <div id="otherGroups"></div>
+  </section>
+  <p class="foot">Logosdor · Internal YSB team demo.</p>
 </div>
 <script src="assets/data.js"></script>
+<script src="assets/library.js"></script>
 <script src="assets/home.js"></script>
 </body>
 </html>

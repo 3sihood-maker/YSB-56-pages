@@ -11,7 +11,9 @@ A static site showing the Youth Sports New Testament print pages (front cover, p
 | `print/` | The print version of each page (from the InDesign PDFs) |
 | `thumbs/` | Small images for the home page |
 | `prototypes/` | Put the team's prototypes here, one folder per page |
-| `assets/data.js` | **The only file you edit**: who is assigned to each page, and where its prototype lives |
+| `assets/data.js` | **The only file you edit**: who is assigned to each page, where its prototype lives, notes, and the links to other prototype sites |
+| `assets/library.js` + `others/thumbs/` | The other prototypes from YSB Demo and YSB Experiments |
+| `assets/print-text.js` | The print text of each page, used by the New text highlighter |
 
 ## Assigning someone to a page
 
@@ -36,9 +38,22 @@ Several versions of one page (like the Good News ball, track and pool)? Give a l
 
 The prototype then takes over that page. The top bar shows **PROTOTYPE** with the page number, plus a **View print version** button. That button swaps to the print page, and a **← Back to prototype** button swaps back, so the two can be compared.
 
+## Notes and alternate versions
+
+Every page's `note` shows in a **Notes** box under the top bar (tap to expand) and on its home page card. Use it to say what's been made, where it came from and what overlaps with other pages.
+Versions in a list can each be in this site (`src`) or on Claude (`link`), and can carry their own `by` name. Pages 54–55 work like this: Alec's version and Roy's (built into Next Steps).
+
+## New text highlighter
+
+The **New text** button in the bottom bar compares the words in a prototype with the print page's text (`assets/print-text.js`, extracted from the PDF) and highlights in yellow anything that isn't in the print. A note above the button shows the result: "7 new bits", "No text changed", or "Can't check".
+It's approximate. It only works for prototypes copied into this site (not Claude links), and it can't read words drawn in 3D, on a canvas or in images. For spreads, `compareWith` lets the other half's print text count too.
+
 ## Other prototypes
 
-Ideas that aren't tied to one print page live in `window.YSB_OTHER` at the bottom of `assets/data.js`. They're listed on `other.html`, which is linked from the home page and from the bulb button in the bottom bar.
+Shown under the 56 pages on the home page (and on `other.html`), in three groups: **Team ideas**, **From YSB Demo** and **From YSB Experiments**. They're not counted in the 56 pages; the home page shows their total as "Other prototypes made".
+- Team ideas: `window.YSB_OTHER` at the bottom of `assets/data.js`.
+- Demo and Experiments: `assets/library.js`, generated from the two sites, with thumbnails in `others/thumbs/`. Anything already in the 56 pages is left out, as are the older Experiments copies of Word Ball, Bible Sizes and Verse Strike.
+- `prototype` opens the item in the viewer (phone frame etc.); `link` opens it in a new tab (used for videos and the PDF).
 
 ## Viewing
 
