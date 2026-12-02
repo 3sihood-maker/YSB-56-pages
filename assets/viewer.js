@@ -5,7 +5,7 @@
   var ROOT = "../";
   var params = new URLSearchParams(location.search);
   var isOther = document.body.getAttribute("data-mode") === "other";
-  var LIST = (isOther ? (window.ysbAllOthers ? window.ysbAllOthers() : window.YSB_OTHER) : window.YSB_PAGES) || [];
+  var LIST = (isOther ? (window.ysbAllOthers ? window.ysbAllOthers(true) : window.YSB_OTHER) : window.YSB_PAGES) || [];
   var GROUPS = window.YSB_GROUPS || [];
   function groupOf(p) { return GROUPS.find(function (g) { return g.id === p.group; }) || null; }
   var id = isOther ? params.get("id") || (LIST[0] && LIST[0].id) : document.body.getAttribute("data-page");
@@ -114,6 +114,7 @@
     }
     if (isMain && !isOther) acts += '<button class="btn" id="toPrint"><span class="wide">View </span>print version</button>';
     if (isMain && cur().src) acts += '<a class="btn icon" href="' + esc(cur().src) + '" target="_blank" rel="noopener" title="Open prototype in a new tab">' + icon.open + "</a>";
+    if (isOther && page.download) acts += '<a class="btn" href="' + esc(ROOT + page.download) + '" download>' + esc(page.downloadLabel || "Download") + "</a>";
     if (!isMain && hasProto) acts += '<button class="btn btn-back" id="toMain">← Back to prototype</button>';
     actionsEl.innerHTML = acts;
 
@@ -265,6 +266,9 @@
     var v = hasProto ? cur() : null;
     if (view !== "proto" || !v) { setNote(hasProto ? "Print page" : "No prototype yet", "muted"); setPill(hasProto ? "You’re looking at the print page. Go back to the prototype to see new text." : "No prototype yet, so there’s nothing to compare.", "muted"); return; }
     if (!v.src) { setNote("Can’t check", "muted"); setPill("Can’t check prototypes hosted on Claude. Once the files are copied in, new text will show here.", "muted"); return; }
+    var crossSite = false;
+    try { crossSite = /^https?:/i.test(v.src) && new URL(v.src, location.href).origin !== location.origin; } catch (e) {}
+    if (crossSite) { setNote("Can’t check", "muted"); setPill("Can’t check prototypes hosted on another site. Copy the files into this site to check new text.", "muted"); return; }
     if (!isOther && ref.n < 5) { setNote("Can’t check", "muted"); setPill("There’s no print text for this page to compare against.", "muted"); return; }
     if (isOther) { setNote("No print page", "muted"); setPill("Other prototypes have no print page to compare against.", "muted"); return; }
     var doc, Win;

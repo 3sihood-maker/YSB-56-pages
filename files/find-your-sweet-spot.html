@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find Your Sweet Spot: Discerning God’s Will</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4fb;--surface:#fff;--ink:#1f1b3a;--muted:#5d5878;--line:#ddd8ee;--god:#e0527a;--world:#139c8f;--me:#6a56d6;--gold:#f2b705;--goldink:#5a4300;--shadow:rgba(31,27,58,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14112b;--surface:#1f1b3d;--ink:#f1eeff;--muted:#b4aed6;--line:#38325f;--god:#ff7a9f;--world:#3fd0c0;--me:#9b8bff;--goldink:#ffe08a;--shadow:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14112b;--surface:#1f1b3d;--ink:#f1eeff;--muted:#b4aed6;--line:#38325f;--god:#ff7a9f;--world:#3fd0c0;--me:#9b8bff;--goldink:#ffe08a;--shadow:rgba(0,0,0,.4)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 14px}
+nav button{flex:none;border:0;background:transparent;color:var(--muted);font:600 15px Figtree,sans-serif;padding:9px 15px;border-radius:99px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 2px 0 var(--shadow)}
+.verse{border-left:5px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;color:var(--muted);font-style:italic}
+.btn{border:0;border-radius:99px;background:var(--gold);color:#2b2000;font:700 16px Figtree,sans-serif;padding:13px 24px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:active{transform:scale(.97)}
+details.card summary{cursor:pointer;font:700 1.15rem "Bricolage Grotesque",sans-serif;list-style:none;display:flex;gap:12px;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";margin-left:auto;font-size:1.5rem;color:var(--muted);transition:transform .2s}
+details[open].card summary::after{transform:rotate(45deg)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.q{background:var(--bg);border-radius:14px;padding:14px;margin:12px 0}
+.q b{display:block;margin-bottom:8px;font-weight:600}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.saved{font-size:13px;color:var(--muted);height:16px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:inline-flex;gap:8px;align-items:center;border-radius:99px;padding:5px 6px 5px 14px;color:#fff;font-weight:600;font-size:15px}
+.chip button{border:0;background:rgba(0,0,0,.25);color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1}
+.row{display:flex;gap:8px}.row input{flex:1}
+.venn{width:100%;max-width:520px;margin:0 auto;display:block;touch-action:manipulation}
+.venn .z{cursor:pointer;transition:opacity .15s,transform .2s;transform-box:fill-box;transform-origin:center}
+.venn .z:hover{opacity:.9}
+.venn text{pointer-events:none;font:700 15px "Bricolage Grotesque",sans-serif;fill:var(--ink)}
+.venn .sel{stroke:var(--ink);stroke-width:4}
+.glow{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}*{transition:none!important}}
+.panel{border-top:6px solid var(--gold)}
+.hint{text-align:center;color:var(--muted);font-size:15px}
+.pill{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;background:var(--bg);margin:0 6px 6px 0}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .emoji{font-size:2rem;line-height:1}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:8px}
+.chk input{width:22px;height:22px;accent-color:var(--me)}
+.prog{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 20px}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.theme{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.big{font:800 1.35rem/1.3 "Bricolage Grotesque",sans-serif}
+.jr h3{margin-top:22px}.jr li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Sections"></nav>
+<main>
+
+<section class="view" id="v-start">
+  <h1>What is God calling you to?</h1>
+  <p>Not just “what job?” but “how do I live, serve and love, wherever I end up?” This is your space to think, pray, jot things down and take next steps after your training.</p>
+  <div class="verse">Many plans are in a person’s mind, but it is the Lord’s purpose that will stand. <b>Proverbs 19:21</b></div>
+  <div class="card">
+    <h3>How this works</h3>
+    <p><b>1. Foundations.</b> Three kinds of “God’s will”, in plain English.<br><b>2. Sweet spot.</b> Build your own interactive map.<br><b>3. Five habits.</b> Practical ways to hear God and move.<br><b>4. My journal.</b> Everything you write, in one place.</p>
+    <p class="hint" style="text-align:left;margin:0">Your notes save on this device only. Nobody else sees them.</p>
+  </div>
+  <button class="btn" data-go="foundations">Let’s start</button>
+</section>
+
+<section class="view" id="v-foundations">
+  <h2>The big picture first</h2>
+  <p>People often ask “What’s God’s will for my life?” as if it were one secret. The Bible actually talks about it in three layers. Tap each one.</p>
+  <div id="found"></div>
+  <div class="card" style="border-color:var(--gold)">
+    <h3>The surprise</h3>
+    <p>When Jesus said “Follow me”, he didn’t hand out an itinerary. He invited people into a way of living. The question isn’t only <i>where</i> will I go, but <i>how</i> will I walk through every opportunity?</p>
+    <p class="big">Calling is where your joy-filled service meets a true and challenging need.</p>
+  </div>
+  <button class="btn" data-go="sweet-spot">Find my sweet spot</button>
+</section>
+
+<section class="view" id="v-sweet-spot">
+  <h2>Find your sweet spot</h2>
+  <p>Calling lives where three things overlap. Tap each circle, answer the questions, and add short words to your map. Then tap the glowing centre.</p>
+  <svg class="venn" id="venn" viewBox="0 0 400 390" role="group" aria-label="Venn diagram with three overlapping circles"></svg>
+  <p class="hint" id="vhint">Tap anywhere on the diagram to explore.</p>
+  <div class="card panel" id="vpanel" aria-live="polite"></div>
+</section>
+
+<section class="view" id="v-practices">
+  <h2>Five habits for hearing God</h2>
+  <p>Discernment isn’t a one-off decision. It’s a rhythm. Open each habit, answer honestly, and tick it when you’ve actually tried it.</p>
+  <div class="prog"><i id="pbar"></i></div>
+  <div id="prac"></div>
+  <button class="btn" data-go="journal">See my journal</button>
+</section>
+
+<section class="view" id="v-journal">
+  <h2>My journal</h2>
+  <p>Everything you’ve written so far. Come back often. Your answers will change as you grow.</p>
+  <div class="card jr" id="jr"></div>
+  <button class="btn" id="copy">Copy to share with my mentor</button>
+  <button class="btn ghost" id="reset">Clear everything</button>
+  <p class="hint" id="cmsg" style="margin-top:12px"></p>
+  <div class="card" style="margin-top:20px">
+    <h3>Remember</h3>
+    <p>Discerning God’s call needs consecration, a kingdom direction, reflection, active service and a growing pursuit of God. Approach it in worship, not in dread or selfish ambition.</p>
+  </div>
+</section>
+</main>
+<button class="theme" id="theme" aria-label="Switch light or dark mode">Light / Dark</button>
+
+<script>
+const TABS=[["start","Start"],["foundations","Foundations"],["sweet-spot","Sweet spot"],["practices","Five habits"],["journal","My journal"]];
+let S={chips:{god:[],world:[],me:[]},notes:{},done:{}};
+try{const r=localStorage.getItem("dgw1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("dgw1",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const FOUND=[
+{c:"var(--god)",t:"1. God’s big story (his sovereign will)",
+ p:"God is rescuing and renewing the whole world, and nothing can stop that plan. The Bible tells it in six acts: Creation, the Fall, Israel, Jesus, the Church, and New Creation. You’re living in Act 5. Your life is a small part of a very large story.",
+ q:"If you’re in Act 5 of God’s story, what part of the story do you want to help move forward?",id:"f1"},
+{c:"var(--world)",t:"2. How God wants us to live (his moral will)",
+ p:"God has already told us how to live. See the Ten Commandments (Exodus 20) and Jesus’ Sermon on the Mount (Matthew 5–7). This isn’t a mystery to solve. It’s a direction to follow, and it applies whatever job or city you’re in.",
+ q:"Which one instruction from Jesus’ teaching do you find hardest, and which comes most naturally?",id:"f2"},
+{c:"var(--me)",t:"3. God’s personal plan for you (his personal will)",
+ p:"The Bible talks about this much less, and it’s a smaller idea than we sometimes think. It’s rooted in the way God has made and gifted you to serve his kingdom. It isn’t a hidden blueprint you can fail to find. It’s a unique chord God strikes in you as you follow him.",
+ q:"What would change if you believed God made you on purpose, with particular strengths, for his purposes?",id:"f3"}];
+
+const VQ={
+god:{n:"What God values",col:"var(--god)",d:"God’s heart shows up all through Scripture and in Jesus’ teaching in Matthew 5: justice, peace, mercy, service, telling the truth about Jesus. One of these will strike a chord with you.",
+ q:[["What part of God’s kingdom makes your heart lean forward?","g1"],["Which scriptures keep coming back to you lately?","g2"],["When you see Jesus caring about something, what do you find yourself caring about too?","g3"]]},
+world:{n:"What the world needs",col:"var(--world)",d:"Look around you: your friends, campus, workplace, street, city. Where are the real and challenging needs? Calling usually begins with seeing something that breaks your heart.",
+ q:[["What problem makes you sad or angry when you notice it?","w1"],["Who is overlooked or struggling in the places you spend your time?","w2"],["If you could fix one thing in your community in a year, what would it be?","w3"]]},
+me:{n:"How I’m made",col:"var(--me)",d:"Your skills, personality, passions and experiences. Include your struggles too, because God often uses what we’ve been through. Friends often see these things before we do.",
+ q:[["What do you do that makes time disappear and leaves you feeling joyful?","m1"],["What do people regularly ask you for help with?","m2"],["Ask three trusted people: what do you see in me? What did they say?","m3"]]}};
+const PAIR={gw:["God’s values + the world’s needs","Good work to be done, but you haven’t asked yet whether it’s yours. Needs don’t equal calling. What makes you the one to do it?"],
+gm:["God’s values + how I’m made","You’re passionate and gifted, but without a clear need to serve it can drift into hobby or self-expression. Who could benefit from this?"],
+wm:["The world’s needs + how I’m made","You could do this well and people need it. But is it joined to God’s heart? Skill and need alone can slide into ambition."]};
+
+function render(){
+ document.getElementById("nav").innerHTML=TABS.map(([k,l])=>`<button data-go="${k}" aria-current="${cur===k}">${l}</button>`).join("");
+ TABS.forEach(([k])=>document.getElementById("v-"+k).classList.toggle("on",cur===k));
+}
+let cur="start";
+function go(k){if(!TABS.some(t=>t[0]===k))k="start";cur=k;if(location.hash!=="#"+k)location.hash=k;render();if(k==="journal")journal();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+function qbox(q,id){return `<div class="q"><b>${esc(q)}</b><textarea data-k="${id}" aria-label="${esc(q)}" placeholder="Write here…">${esc(S.notes[id]||"")}</textarea><div class="saved"></div></div>`}
+function bindNotes(root){root.querySelectorAll("textarea[data-k],input[data-k]").forEach(t=>t.addEventListener("input",()=>{S.notes[t.dataset.k]=t.value;save();const s=t.parentNode.querySelector(".saved");if(s)s.textContent="Saved ✓"}))}
+
+document.getElementById("found").innerHTML=FOUND.map(f=>`<details class="card"><summary><span class="dot" style="background:${f.c}"></span>${f.t}</summary><p style="margin-top:14px">${f.p}</p>${qbox(f.q,f.id)}</details>`).join("");
+bindNotes(document.getElementById("found"));
+
+/* Venn */
+const C={god:[200,125],world:[140,230],me:[260,230]},R=100;
+const circ=(k,extra="")=>`<circle cx="${C[k][0]}" cy="${C[k][1]}" r="${R}" ${extra}/>`;
+let sel=null;
+function drawVenn(){
+ const f=k=>`fill="${VQ[k].col}"`;
+ const cl=(id,k)=>`<clipPath id="${id}">${circ(k)}</clipPath>`;
+ const sg=k=>sel===k?'class="z sel"':'class="z"';
+ const gW=`<g clip-path="url(#cG)">${circ("world",'fill="'+VQ.world.col+'"')}</g>`;
+ document.getElementById("venn").innerHTML=`<defs>${cl("cG","god")}${cl("cW","world")}${cl("cM","me")}</defs>
+ <g class="z" data-z="god" tabindex="0" role="button" aria-label="What God values"><circle cx="200" cy="125" r="100" fill="${VQ.god.col}" fill-opacity=".55" ${sel==="god"?'stroke="var(--ink)" stroke-width="4"':""}/></g>
+ <g class="z" data-z="world" tabindex="0" role="button" aria-label="What the world needs"><circle cx="140" cy="230" r="100" fill="${VQ.world.col}" fill-opacity=".55" ${sel==="world"?'stroke="var(--ink)" stroke-width="4"':""}/></g>
+ <g class="z" data-z="me" tabindex="0" role="button" aria-label="How I am made"><circle cx="260" cy="230" r="100" fill="${VQ.me.col}" fill-opacity=".55" ${sel==="me"?'stroke="var(--ink)" stroke-width="4"':""}/></g>
+ <g clip-path="url(#cG)"><g class="z" data-z="gw" tabindex="0" role="button" aria-label="Overlap of God’s values and the world’s needs" clip-path="url(#cW)"><rect width="400" height="390" fill="var(--ink)" fill-opacity=".18"/></g></g>
+ <g clip-path="url(#cG)"><g class="z" data-z="gm" tabindex="0" role="button" aria-label="Overlap of God’s values and how I am made" clip-path="url(#cM)"><rect width="400" height="390" fill="var(--ink)" fill-opacity=".18"/></g></g>
+ <g clip-path="url(#cW)"><g class="z" data-z="wm" tabindex="0" role="button" aria-label="Overlap of the world’s needs and how I am made" clip-path="url(#cM)"><rect width="400" height="390" fill="var(--ink)" fill-opacity=".18"/></g></g>
+ <g clip-path="url(#cG)"><g clip-path="url(#cW)"><g class="z glow" data-z="core" tabindex="0" role="button" aria-label="The sweet spot, centre of all three" clip-path="url(#cM)"><rect width="400" height="390" fill="#f2b705"/></g></g></g>
+ <text x="200" y="68" text-anchor="middle">What God</text><text x="200" y="86" text-anchor="middle">values</text>
+ <text x="98" y="288" text-anchor="middle">What the world</text><text x="98" y="306" text-anchor="middle">needs</text>
+ <text x="302" y="288" text-anchor="middle">How I’m</text><text x="302" y="306" text-anchor="middle">made</text>
+ <text x="200" y="205" text-anchor="middle" style="fill:#2b2000">Sweet</text><text x="200" y="222" text-anchor="middle" style="fill:#2b2000">spot</text>
+ <text x="200" y="165" text-anchor="middle" font-size="11" style="font-size:11px">${S.chips.god.length?"●".repeat(Math.min(S.chips.god.length,5)):""}</text>`;
+}
+function panel(){
+ const p=document.getElementById("vpanel");
+ if(!sel){p.style.display="none";return}
+ p.style.display="block";
+ if(VQ[sel]){const v=VQ[sel];
+  p.style.borderTopColor=v.col;
+  p.innerHTML=`<h3>${v.n}</h3><p>${v.d}</p>${v.q.map(([q,id])=>qbox(q,id)).join("")}
+  <b>Add words to your map</b><div class="chips" id="chips">${S.chips[sel].map((c,i)=>`<span class="chip" style="background:${v.col}">${esc(c)}<button data-rm="${i}" aria-label="Remove ${esc(c)}">✕</button></span>`).join("")}</div>
+  <div class="row"><input type="text" id="cin" maxlength="40" placeholder="One short word or phrase" aria-label="Add a word"><button class="btn" id="cadd">Add</button></div>`;
+  bindNotes(p);
+  const add=()=>{const i=document.getElementById("cin");if(i.value.trim()){S.chips[sel].push(i.value.trim());save();panel()}};
+  document.getElementById("cadd").onclick=add;
+  document.getElementById("cin").onkeydown=e=>{if(e.key==="Enter")add()};
+  p.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{S.chips[sel].splice(+b.dataset.rm,1);save();panel()});
+ }else if(PAIR[sel]){
+  p.style.borderTopColor="var(--muted)";
+  p.innerHTML=`<h3>${PAIR[sel][0]}</h3><p>${PAIR[sel][1]}</p><p class="hint" style="text-align:left">Tap the glowing centre to see all three together.</p>`;
+ }else{
+  p.style.borderTopColor="var(--gold)";
+  const lst=k=>S.chips[k].length?S.chips[k].map(c=>`<span class="pill">${esc(c)}</span>`).join(""):'<i style="color:var(--muted)">Nothing yet. Tap that circle to add words.</i>';
+  p.innerHTML=`<h3>Your sweet spot</h3><p>Where joy-filled service meets a true and challenging need, shaped by God’s heart.</p>
+  <b style="color:var(--god)">What God values</b><div>${lst("god")}</div><b style="color:var(--world)">What the world needs</b><div>${lst("world")}</div><b style="color:var(--me)">How I’m made</b><div>${lst("me")}</div>
+  <div class="q"><b>Look for the overlaps. Finish this sentence in your own words:</b><textarea data-k="spot" placeholder="I think God may be inviting me to serve… by using… because…">${esc(S.notes.spot||"")}</textarea><div class="saved"></div></div>
+  ${qbox("What is one small step you could take this week to test it? Who will you invite to check it with you?","spot2")}
+  <p class="hint" style="text-align:left">It’s a hunch to test, not a final answer. Try it, ask your community, and adjust.</p>`;
+  bindNotes(p);
+ }
+}
+const vv=document.getElementById("venn");
+function pick(e){const z=e.target.closest("[data-z]");if(!z)return;sel=z.dataset.z;document.getElementById("vhint").style.display="none";drawVenn();panel();document.getElementById("vpanel").scrollIntoView({behavior:"smooth",block:"nearest"})}
+vv.addEventListener("click",pick);
+vv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+drawVenn();panel();
+
+/* Practices */
+const PR=[
+{e:"🕊️",t:"Consecration: set yourself apart",p:"Decide, on purpose, to seek God with your whole heart: to turn your ear toward him (John 10), and set your life apart for him (1 Peter 1:13-16). Wanting to know his will starts with wanting him.",
+ q:["Is there anything you’ve been holding back from God while asking him for direction?","What would it look like this week to say “Lord, I’m listening”?"],id:"p1"},
+{e:"🧭",t:"Kingdom direction: a way, not just a role",p:"Jesus’ invitation was about how to approach what’s in front of you, not a full list of future jobs. In Matthew 5, God’s heart shows through justice, peace, service and sharing the good news. God will strike a unique chord within that direction.",
+ q:["Which of the Matthew 5 themes (justice, peace, mercy, service, proclaiming Jesus) makes you lean in?","How could you walk in that direction in your current role, whatever it is?"],id:"p2"},
+{e:"🌿",t:"Reflection: make quiet space",p:"Calling grows in stillness. Make regular room to think and pray over four questions: what part of God’s kingdom strikes a chord, what needs around you feel most pressing, what kind of service fills you with joy, and which scriptures speak to both.",
+ q:["What kind of service leaves you full rather than drained?","Which Bible passage is speaking into both your joy and the needs you see?"],id:"p3"},
+{e:"🚶",t:"Serve while you discern",p:"It’s easier to steer a moving car than a parked one. Philip was moved by the Spirit while he was on the road, and Paul was redirected while travelling (Acts 8, Acts 16). God usually guides people who are already moving, so use your gifts now, even in small ways.",
+ q:["Where could you start serving this month, even though you’re not sure it’s “the” thing?","What’s stopping you from moving, and what would you do if you weren’t afraid of getting it wrong?"],id:"p4"},
+{e:"🔥",t:"Keep pursuing God, with others",p:"Everything here is wrapped in worship. Chase God’s presence and love above all (Ephesians 3:16-18). Meet him in his Word, and listen through prayer, fasting and meditation. Do it with others: in Acts, God’s voice was often recognised as the community prayed and fasted together.",
+ q:["Who could you invite to speak honestly about your gifts and your weaknesses?","What one rhythm (Bible, prayer, fasting, a small group) will you commit to for the next four weeks?"],id:"p5"}];
+function prac(){
+ document.getElementById("prac").innerHTML=PR.map(x=>`<details class="card"><summary><span style="font-size:1.6rem">${x.e}</span>${x.t}</summary><p style="margin-top:14px">${x.p}</p>${x.q.map((q,i)=>qbox(q,x.id+"_"+i)).join("")}<label class="chk"><input type="checkbox" data-d="${x.id}" ${S.done[x.id]?"checked":""}> I’ve tried this one</label></details>`).join("");
+ bindNotes(document.getElementById("prac"));
+ document.querySelectorAll("[data-d]").forEach(c=>c.onchange=()=>{S.done[c.dataset.d]=c.checked;save();bar()});
+ bar();
+}
+function bar(){const n=PR.filter(x=>S.done[x.id]).length;document.getElementById("pbar").style.width=n/PR.length*100+"%";
+ document.getElementById("pbar").parentNode.setAttribute("aria-label",n+" of 5 habits tried")}
+prac();
+
+/* Journal */
+function journalText(){
+ let o="MY DISCERNMENT JOURNAL\n\n";
+ const add=(h,id,q)=>{if(S.notes[id])o+=q+"\n"+S.notes[id]+"\n\n"};
+ o+="— FOUNDATIONS —\n";FOUND.forEach(f=>add(0,f.id,f.q));
+ o+="— SWEET SPOT —\n";Object.keys(VQ).forEach(k=>{if(S.chips[k].length)o+=VQ[k].n+": "+S.chips[k].join(", ")+"\n";VQ[k].q.forEach(([q,id])=>add(0,id,q))});
+ if(S.notes.spot)o+="\nMy sweet spot hunch:\n"+S.notes.spot+"\n";if(S.notes.spot2)o+="\nMy next step:\n"+S.notes.spot2+"\n";
+ o+="\n— HABITS —\n";PR.forEach(x=>{x.q.forEach((q,i)=>add(0,x.id+"_"+i,q));if(S.done[x.id])o+="✓ Tried: "+x.t+"\n"});
+ return o}
+function journal(){
+ const items=[];
+ const blk=(title,arr)=>arr.length?`<h3>${title}</h3><ul>${arr.join("")}</ul>`:"";
+ const li=(q,id)=>S.notes[id]?`<li><i>${esc(q)}</i><br>${esc(S.notes[id]).replace(/\n/g,"<br>")}</li>`:"";
+ let h="";
+ h+=blk("Foundations",FOUND.map(f=>li(f.q,f.id)).filter(Boolean));
+ const sp=[];Object.keys(VQ).forEach(k=>{if(S.chips[k].length)sp.push(`<li><b>${VQ[k].n}:</b> ${S.chips[k].map(esc).join(", ")}</li>`);VQ[k].q.forEach(([q,id])=>sp.push(li(q,id)))});
+ if(S.notes.spot)sp.push(`<li><b>My sweet spot hunch</b><br>${esc(S.notes.spot)}</li>`);
+ if(S.notes.spot2)sp.push(`<li><b>My next step</b><br>${esc(S.notes.spot2)}</li>`);
+ h+=blk("Sweet spot",sp.filter(Boolean));
+ const hb=[];PR.forEach(x=>{x.q.forEach((q,i)=>hb.push(li(q,x.id+"_"+i)));if(S.done[x.id])hb.push(`<li>✓ Tried: ${x.t}</li>`)});
+ h+=blk("Five habits",hb.filter(Boolean));
+ document.getElementById("jr").innerHTML=h||"<p>Nothing here yet. Answer a question in any section and it will appear.</p>";
+}
+document.getElementById("copy").onclick=async()=>{const m=document.getElementById("cmsg");try{await navigator.clipboard.writeText(journalText());m.textContent="Copied. Paste it into a message or email."}catch(e){m.textContent="Couldn’t copy automatically. Select the text above and copy it."}};
+document.getElementById("reset").onclick=()=>{if(confirm("Clear all your notes on this device?")){S={chips:{god:[],world:[],me:[]},notes:{},done:{}};save();location.reload()}};
+document.getElementById("theme").onclick=()=>{const d=document.documentElement,dark=matchMedia("(prefers-color-scheme:dark)").matches;const now=d.dataset.theme||(dark?"dark":"light");d.dataset.theme=now==="dark"?"light":"dark"};
+go(location.hash.slice(1)||"start");
+</script>
+</body>
+</html>

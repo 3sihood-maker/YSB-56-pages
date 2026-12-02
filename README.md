@@ -13,6 +13,7 @@ A static site showing the Youth Sports New Testament print pages (front cover, p
 | `prototypes/` | Put the team's prototypes here, one folder per page |
 | `assets/data.js` | **The only file you edit**: who is assigned to each page, where its prototype lives, notes, and the links to other prototype sites |
 | `assets/library.js` + `others/thumbs/` | The other prototypes from YSB Demo and YSB Experiments |
+| `files/` | Guides and documents to read or download |
 | `assets/print-text.js` | The print text of each page, used by the New text highlighter |
 
 ## Assigning someone to a page
@@ -54,6 +55,10 @@ Shown under the 56 pages on the home page (and on `other.html`), in three groups
 - Team ideas: `window.YSB_OTHER` at the bottom of `assets/data.js`.
 - Demo and Experiments: `assets/library.js`, generated from the two sites, with thumbnails in `others/thumbs/`. Anything already in the 56 pages is left out, as are the older Experiments copies of Word Ball, Bible Sizes and Verse Strike.
 - `prototype` opens the item in the viewer (phone frame etc.); `link` opens it in a new tab (used for videos and the PDF).
+
+## Files & documents
+
+Guides and papers live in `files/`, with thumbnails in `others/thumbs/doc-*.jpg`, and are listed in `YSB_OTHER` (group `"files"`) in `assets/data.js`. Each has `read` (opens in the browser; Word files have a PDF copy for this), `download` (the original file) and a `note` used as the quick summary. Documents aren't counted as prototypes; the Sweet Spot app is.
 
 ## Viewing
 

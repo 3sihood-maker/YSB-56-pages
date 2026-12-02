@@ -66,7 +66,7 @@ window.YSB_PAGES = [
   { id: "33", label: "Page 33", title: "Helena — Floorball",                         assigned: "", prototype: "", note: "" },
   { id: "34", label: "Page 34", title: "Teamwork, Unity, and Friendship (spread, left)",  assigned: "", prototype: "", note: "" },
   { id: "35", label: "Page 35", title: "Teamwork, Unity, and Friendship (spread, right)", assigned: "", prototype: "", note: "" },
-  { id: "36", label: "Page 36", title: "Louie — Soccer",                             assigned: "", prototype: "", note: "" },
+  { id: "36", label: "Page 36", title: "Louie — Soccer",                             assigned: "Pen", prototype: "https://louiefromthebench.netlify.app/", note: "Pen’s Louie page. It lives on its own site (louiefromthebench.netlify.app) and is shown here in the frame. If it doesn’t load in the frame, use the open-in-new-tab button at the top right. The New text highlighter can’t check pages on another site." },
   { id: "37", label: "Page 37", title: "Mayalen — Touch Rugby",                      assigned: "", prototype: "", note: "" },
   { id: "38", label: "Page 38", title: "Omar — Soccer",                              assigned: "", prototype: "", note: "" },
   { id: "39", label: "Page 39", title: "Carrin — Modern Pentathlon",                 assigned: "", prototype: "", note: "" },
@@ -95,24 +95,35 @@ window.YSB_PAGES = [
    OTHER PROTOTYPES — ideas that aren't tied to one print page.
    Not counted in the 56 pages. Shown under the pages on the home page.
    Same fields: prototype (path in this site, or a full URL) or link (opens
-   in a new tab), plus group ("team", "demo" or "experiments"), cat (a small
-   label), note and thumb (an image path).
+   in a new tab), plus group ("team", "files", "demo" or "experiments"),
+   cat (a small label), note and thumb (an image path).
+   Documents (group "files") use read (a file to open in the browser) and
+   download (the file to save), with downloadLabel for the button.
    Team ideas go here. The Demo and Experiments ones are in assets/library.js.
    ========================================================================== */
 window.YSB_OTHER = [
-  { id: "locker-room", group: "team", cat: "Team idea", title: "Locker Room idea", assigned: "Annabelle", prototype: "", link: "https://claude.ai/artifact/6TvfyDjvoUSW1y8d9ruWxw", note: "Annabelle’s locker room concept. Hosted on Claude; the files haven’t been copied into this site yet." }
+  { id: "locker-room", group: "team", cat: "Team idea", title: "Locker Room idea", assigned: "Annabelle", prototype: "", link: "https://claude.ai/artifact/6TvfyDjvoUSW1y8d9ruWxw", note: "Annabelle’s locker room concept. Hosted on Claude; the files haven’t been copied into this site yet." },
+  {"id": "sweet-spot", "group": "files", "assigned": "Roy", "cat": "Interactive guide · HTML", "title": "Find Your Sweet Spot: Discerning God’s Will", "prototype": "files/find-your-sweet-spot.html", "download": "files/find-your-sweet-spot.html", "downloadLabel": "Download .html", "thumb": "others/thumbs/doc-find-your-sweet-spot.jpg", "note": "Roy’s interactive phone version of Jonathan’s Leader Reflection Guide. Five sections: Start; Foundations (God’s sovereign, moral and personal will); a tap-to-explore Sweet Spot diagram (what God values, what the world needs, how I’m made) where you add your own words; Five habits for hearing God, with a progress bar; and My journal, which gathers everything you’ve written so you can copy it to a mentor. Notes are saved on the device only."},
+  {"id": "leader-reflection-guide", "group": "files", "assigned": "Jonathan", "cat": "Word document · 2 pages", "title": "A Leader Reflection Guide: Discerning God’s Will in your life", "read": "files/leader-reflection-guide-discerning-gods-will.pdf", "download": "files/leader-reflection-guide-discerning-gods-will.docx", "downloadLabel": "Download .docx", "thumb": "others/thumbs/doc-leader-reflection-guide-discerning-gods-will.jpg", "note": "A short guide for leaders. It sets out three kinds of God’s will in the Bible (sovereign, moral and personal), then five practices for discerning a calling: consecration, recognising God’s kingdom direction, reflection, serving while you discern, and pursuing God with others. Its key line: calling is where joy-filled service meets a true and challenging need. Roy’s Sweet Spot app is built from it."},
+  {"id": "arcs-of-discovery", "group": "files", "assigned": "Dave", "cat": "Word document · 32 pages · for discussion", "title": "Youth Sports New Testament: arcs of discovery", "read": "files/youth-sports-nt-arcs-of-discovery.pdf", "download": "files/youth-sports-nt-arcs-of-discovery.docx", "downloadLabel": "Download .docx", "thumb": "others/thumbs/doc-youth-sports-nt-arcs-of-discovery.jpg", "note": "A discussion paper (2 Dec 2026) on reading the 56-page front section in different paths that suit Gen Alpha. It breaks the booklet into 50 blocks (introduction, reading help, 29 story blocks, next steps) and sets out 13 arcs, such as Audience of One, Rage quit, The bench and Game-day nerves. Each runs from a question, through a reading step and two to four athletes’ stories, to a next step. It also covers further arcs, CEV links, material still needed, ideas for Gen Alpha and questions for the team."},
+  {"id": "builder-pathway", "group": "files", "assigned": "Si", "cat": "PDF · 28 pages", "title": "YSB Builder Pathway", "read": "files/ysb-builder-pathway.pdf", "download": "files/ysb-builder-pathway.pdf", "downloadLabel": "Download PDF", "thumb": "others/thumbs/doc-ysb-builder-pathway.jpg", "note": "A coaching guide for the whole team (Nov 2026), from first prompt to a ship-ready page. It starts with “You are a Creative Producer”, then covers the Christmas fast track (each person takes one existing YSB page to ship-ready by 18 December), a six-level ladder from Curious to Coach, nine skills, starter projects, how to coach, common roadblocks, and how to judge the work and keep it healthy."},
+  {"id": "si-ai-process", "group": "files", "assigned": "Si", "cat": "PDF · 24 pages", "title": "The Si-AI Process", "read": "files/the-si-ai-process.pdf", "download": "files/the-si-ai-process.pdf", "downloadLabel": "Download PDF", "thumb": "others/thumbs/doc-the-si-ai-process.jpg", "note": "A field guide (Nov 2026) to how a Creative Producer and AI build YSB pages and games: you produce, AI builds. Part 1 is the big idea (eight steps, two loops). Part 2 is getting the best out of Claude: gathering the kit, briefing, showing what you see, banking the work, a team checklist and how long things take. Part 3 shows what was made for the YSB Demo, with prompts to copy and two case studies."},
+  {"id": "coding-ideas", "group": "files", "assigned": "Si", "cat": "PDF · 31 pages · reference", "title": "Coding Ideas and Options: prompt ideas for non-coders", "read": "files/coding-ideas-and-options.pdf", "download": "files/coding-ideas-and-options.pdf", "downloadLabel": "Download PDF", "thumb": "others/thumbs/doc-coding-ideas-and-options.jpg", "note": "A reference library (Sept 2026) for anyone building YSB pages with Claude. A glossary of web terms and effects (animation, CSS and SVG, canvas drawing, 3D and three.js, physics, sound, touch, phone hardware, games and more), each with example prompts and pages where it’s already been used. It ends with a prompt library and a list of things not tried yet. Generated by Claude from the YSB and Deep Till projects, and marked as not yet human-checked."}
 ];
 
 /* The groups shown under "Other prototypes", in order */
 window.YSB_GROUPS = [
   { id: "team", title: "Team ideas", text: "New ideas from the team that aren’t tied to one print page." },
+  { id: "files", title: "Files & documents", text: "Guides, reference documents and discussion papers for the team, plus the Sweet Spot app. Read them in the browser or download a copy." },
   { id: "demo", title: "From YSB Demo", url: "https://ysb-demo.netlify.app/", text: "The asides in the YSB Digital section of the recent GST demo (the most recent work)." },
   { id: "experiments", title: "From YSB Experiments", url: "https://ysb-experiments.netlify.app/", text: "The 50+ prototypes from October. Ones already in the 56 pages, or with a newer version in YSB Demo, are left out." }
 ];
 
 /* All other prototypes in display order: team, then Demo, then Experiments */
-window.ysbAllOthers = function () {
+window.ysbIsProto = function (o) { return !!(o.prototype || o.link); };
+window.ysbAllOthers = function (prototypesOnly) {
   var all = (window.YSB_OTHER || []).concat(window.YSB_LIBRARY || []);
+  if (prototypesOnly) all = all.filter(window.ysbIsProto);
   var order = (window.YSB_GROUPS || []).map(function (g) { return g.id; });
   return all.map(function (o, i) { return { o: o, i: i }; }).sort(function (a, b) {
     return (order.indexOf(a.o.group) - order.indexOf(b.o.group)) || (a.i - b.i);
