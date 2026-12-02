@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YSB Team Prototype Display</title>
+<meta name="theme-color" content="#0f1013">
+<link rel="icon" href="thumbs/front-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+<div class="home-wrap">
+  <header class="hero">
+    <a href="pages/front-cover.html"><img class="hero-cover" src="thumbs/front-cover.jpg" alt="Youth Sports New Testament cover"></a>
+    <div>
+      <h1>YSB Team<br><span class="hl">Prototype</span> Display</h1>
+      <div class="sub">Youth Sports New Testament (CEV) · Cover + 56 pages</div>
+    </div>
+  </header>
+
+  <p class="intro">
+    This is where the team's interactive prototypes for the Youth Sports Bible come together, page by page, in the same order as the print edition.
+    Every page starts as its <b>print version</b>. When someone takes on a page, their <b>name</b> appears beside it.
+    When they deliver a <b>prototype</b>, it takes the page's place, with a link back to the print version so we can compare the two.
+  </p>
+
+  <div class="stats" id="stats"></div>
+  <div class="progress" id="progress"></div>
+
+  <div class="filters" role="group" aria-label="Filter pages">
+    <button class="chip" data-f="all" aria-pressed="true">All pages</button>
+    <button class="chip" data-f="proto" aria-pressed="false">Prototypes</button>
+    <button class="chip" data-f="assigned" aria-pressed="false">Assigned</button>
+    <button class="chip" data-f="open" aria-pressed="false">Not assigned</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="foot">Logosdor · Internal YSB team demo. Print pages are shown for design comparison only.</p>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
