@@ -372,3 +372,12 @@ body[data-mode="other"] .other-section { margin-top: 10px; border-top: 0; }
 .dbtn.ghost:hover { border-color: #fff; }
 
 .ocard.doc .who { margin-top: 2px; }
+
+/* browser tip under the top nav */
+.browser-note {
+  display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  padding: 8px 16px; background: #2a2412; color: #f4e7c2; font-size: 13.5px; font-weight: 600;
+  border-bottom: 1px solid #000;
+}
+.othumb .big .emo { display: block; font-size: 44px; line-height: 1; margin-bottom: 8px; }
+.card .badge.multi { top: auto; bottom: 8px; left: 8px; right: auto; }

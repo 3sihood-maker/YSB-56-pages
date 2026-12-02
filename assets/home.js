@@ -93,7 +93,7 @@
     var href = ext ? o.link : "pages/other.html?id=" + encodeURIComponent(o.id);
     var badge = o.kind || (isLink ? (ext ? "Opens ↗" : "On Claude ↗") : "Prototype");
     return '<a class="ocard' + (isLink ? " is-link" : "") + '" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
-      '<div class="othumb">' + (o.thumb ? '<img loading="lazy" src="' + esc(o.thumb) + '" alt="">' : '<span class="big">' + esc(o.title) + "</span>") +
+      '<div class="othumb">' + (o.thumb ? '<img loading="lazy" src="' + esc(o.thumb) + '" alt="">' : '<span class="big">' + (o.emoji ? '<span class="emo">' + esc(o.emoji) + "</span>" : "") + esc(o.title) + "</span>") +
         '<span class="badge">' + esc(badge) + "</span></div>" +
       '<div class="meta">' +
         (o.cat ? '<div class="pg">' + esc(o.cat) + "</div>" : "") +
