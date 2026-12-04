@@ -48,7 +48,7 @@ window.YSB_PAGES = [
   { id: "15", label: "Page 15", title: "When you read the Bible with a friend …",    assigned: "", prototype: "", note: "" },
   { id: "16", label: "Page 16", title: "Keep the conversation going",                assigned: "", prototype: "", note: "" },
   { id: "17", label: "Page 17", title: "The Favourite Verse",                        assigned: "", prototype: "", note: "" },
-  { id: "18", label: "Page 18", title: "Things to Look Up",                          assigned: "Caitie & Annabelle", prototype: "", note: "Caitie & Annabelle are working on this page (and Samara, page 24)." },
+  { id: "18", label: "Page 18", title: "Things to Look Up",                          assigned: "Caitie & Annabelle", prototype: [ { name: "Annabelle", by: "Annabelle", link: "https://claude.ai/artifact/Kr1PgVFtYin7obkuRmrwMy" } ], note: "Annabelle’s Things to Look Up prototype. Hosted on Claude, so it opens in a new tab; the files haven’t been copied into this site yet. Caitie & Annabelle are also working on Samara (page 24)." },
   { id: "19", label: "Page 19", title: "Young Athletes Following Jesus",             assigned: "", prototype: "", note: "" },
   { id: "20", label: "Page 20", title: "Baba — Blind Soccer",                        assigned: "Si", prototype: "prototypes/page-20-baba/index.html", note: "Baba’s story on layered torn paper: touch the paper to interact, then “Read on”. From the October experiments (ysb-experiments.netlify.app)." },
   { id: "21", label: "Page 21", title: "Alo — Soccer",                               assigned: "", prototype: "", note: "" },
