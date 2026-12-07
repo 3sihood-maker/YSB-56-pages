@@ -74,14 +74,14 @@
     return '<div class="ocard doc">' +
       '<a class="othumb" href="' + esc(openHref) + '"' + (newTab ? ' target="_blank" rel="noopener"' : "") + '>' +
         (o.thumb ? '<img loading="lazy" src="' + esc(o.thumb) + '" alt="">' : '<span class="big">' + esc(o.title) + "</span>") +
-        '<span class="badge">' + (o.prototype ? "App" : "Document") + "</span></a>" +
+        '<span class="badge">' + esc(o.kind || (o.prototype ? "App" : "Document")) + "</span></a>" +
       '<div class="meta">' +
         (o.cat ? '<div class="pg">' + esc(o.cat) + "</div>" : "") +
         '<div class="tt">' + esc(o.title) + "</div>" +
         (o.assigned ? '<span class="who">' + esc(o.assigned) + "</span>" : "") +
         '<details class="sum"><summary>Quick summary</summary><p>' + esc(o.note || "") + "</p></details>" +
         '<div class="doc-btns">' +
-          '<a class="dbtn" href="' + esc(openHref) + '"' + (newTab ? ' target="_blank" rel="noopener"' : "") + ">" + readIcon + (o.prototype ? "Open" : "Read") + "</a>" +
+          '<a class="dbtn" href="' + esc(openHref) + '"' + (newTab ? ' target="_blank" rel="noopener"' : "") + ">" + readIcon + esc(o.readLabel || (o.prototype ? "Open" : "Read")) + "</a>" +
           (o.download ? '<a class="dbtn ghost" href="' + esc(o.download) + '" download="' + esc(fname) + '">' + dlIcon + esc(o.downloadLabel || "Download") + "</a>" : "") +
         "</div>" +
       "</div></div>";
