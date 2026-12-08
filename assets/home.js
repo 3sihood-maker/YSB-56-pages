@@ -86,7 +86,18 @@
         "</div>" +
       "</div></div>";
   }
+  function noteCard(o) {
+    return '<div class="ocard doc note-card">' +
+      '<div class="othumb"><span class="big">' + (o.emoji ? '<span class="emo">' + esc(o.emoji) + "</span>" : "") + esc(o.title) + "</span>" +
+        '<span class="badge">' + esc(o.kind || "Notes") + "</span></div>" +
+      '<div class="meta">' +
+        (o.cat ? '<div class="pg">' + esc(o.cat) + "</div>" : "") +
+        '<div class="tt">' + esc(o.title) + "</div>" +
+        '<details class="sum"><summary>Read the notes</summary><p>' + esc(o.note || "") + "</p></details>" +
+      "</div></div>";
+  }
   function otherCard(o) {
+    if (o.group === "files" && !o.read && !o.download && !o.prototype && !o.link) return noteCard(o);
     if (o.read || o.download) return fileCard(o);
     var isLink = !o.prototype && o.link;
     var ext = isLink && !/claude\.ai/.test(o.link);

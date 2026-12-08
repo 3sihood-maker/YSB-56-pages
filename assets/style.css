@@ -381,3 +381,9 @@ body[data-mode="other"] .other-section { margin-top: 10px; border-top: 0; }
 }
 .othumb .big .emo { display: block; font-size: 44px; line-height: 1; margin-bottom: 8px; }
 .card .badge.multi { top: auto; bottom: 8px; left: 8px; right: auto; }
+
+.ocard.note-card .othumb { aspect-ratio: 16 / 7; }
+.ocard.note-card .sum p { font-size: 13px; }
+.ocard.note-card .othumb { aspect-ratio: 16 / 10; }
+.ocard.note-card .othumb .big { font-size: 20px; }
+.ocard.note-card .othumb .big .emo { font-size: 32px; margin-bottom: 6px; }
