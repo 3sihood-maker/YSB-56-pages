@@ -79,21 +79,44 @@
     if (u && !/^https?:/.test(u)) u = new URL(u, location.href).href;
     return u || new URL("pages/" + p.id + ".html", location.href).href;
   }
-  // a comment is "text" (by the round's "from") or { text: "...", by: "Name" }
-  function cText(c) { return typeof c === "string" ? c : c.text; }
-  function cBy(c, r) { return (typeof c === "string" ? "" : c.by) || r.from || ""; }
-  function cHtml(c, r) { var by = cBy(c, r); return esc(cText(c)) + (by ? ' <span class="fb-by">(' + esc(by) + ")</span>" : ""); }
+  // a comment is "text" (by the round's from/on) or { text, by, on }
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); if (!m) return iso || "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+  }
+  function norm(c, r, i) {
+    return typeof c === "string" ? { text: c, by: r.from || "", on: r.on || "", i: i } : { text: c.text, by: c.by || r.from || "", on: c.on || r.on || "", i: i };
+  }
+  // all the rounds for one page, merged into one sheet, newest comments first
+  function mergeRounds(p, rounds) {
+    var m = { good: [], push: [], notes: [] }, k = 0;
+    rounds.forEach(function (r) {
+      ["label", "title", "who", "prototype"].forEach(function (f) { if (r[f] && !m[f]) m[f] = r[f]; });
+      r.good.forEach(function (c) { m.good.push(norm(c, r, k++)); });
+      r.push.forEach(function (c) { m.push.push(norm(c, r, k++)); });
+      if (r.pushNote) m.notes.push(norm(r.pushNote, r, k++));
+    });
+    function newest(a, b) { return a.on < b.on ? 1 : a.on > b.on ? -1 : a.i - b.i; }
+    m.good.sort(newest); m.push.sort(newest);
+    m.label = m.label || p.label; m.title = m.title || p.title; m.who = m.who || p.assigned || "";
+    m.latest = [].concat(m.good, m.push).reduce(function (a, c) { return c.on > a ? c.on : a; }, "");
+    return m;
+  }
+  function cSig(c) { return c.by ? c.by + (c.on ? ", " + fmtDate(c.on) : "") : fmtDate(c.on); }
+  function cHtml(c) { var sig = cSig(c); return esc(c.text) + (sig ? ' <span class="fb-by">(' + esc(sig) + ")</span>" : ""); }
   function fbText(p, r) {
     var lines = [
-      "Feedback (" + r.date + ") on my YSB prototype: " + r.label + " – " + (r.title || p.title) + " (" + r.who + ")",
+      "Feedback on my YSB prototype: " + r.label + " – " + r.title + (r.who ? " (" + r.who + ")" : ""),
       "Prototype: " + protoLink(p, r),
       "",
       "WORKING WELL"
     ];
-    r.good.forEach(function (g) { lines.push("- " + cText(g) + (cBy(g, r) ? " (" + cBy(g, r) + ")" : "")); });
+    r.good.forEach(function (c) { lines.push("- " + c.text + (cSig(c) ? " (" + cSig(c) + ")" : "")); });
     lines.push("", "TRY THIS AND PUSH HERE");
-    r.push.forEach(function (g, i) { lines.push((i + 1) + ". " + cText(g) + (cBy(g, r) ? " (" + cBy(g, r) + ")" : "")); });
-    if (r.pushNote) lines.push("", cText(r.pushNote) + (cBy(r.pushNote, r) ? " (" + cBy(r.pushNote, r) + ")" : ""));
+    r.push.forEach(function (c, i) { lines.push((i + 1) + ". " + c.text + (cSig(c) ? " (" + cSig(c) + ")" : "")); });
+    r.notes.forEach(function (c) { lines.push("", c.text + (cSig(c) ? " (" + cSig(c) + ")" : "")); });
     lines.push("", "What are your thoughts on this feedback? Which points would you tackle first, and how would you change my prototype to apply them?");
     return lines.join("\n");
   }
@@ -135,21 +158,25 @@
   function openFb(id, tab) {
     closeFb();
     var p = PAGES.filter(function (x) { return x.id === id; })[0];
+    if (!p) {
+      var o = OTHERS.filter(function (x) { return x.id === id; })[0];
+      if (o) p = { id: o.id, label: "Other prototype", title: o.title, assigned: o.assigned, prototype: o.prototype || "", link: o.link };
+    }
     var rounds = FB[id]; if (!p || !rounds) return;
-    var r = rounds[0];
+    var r = mergeRounds(p, rounds);
     fbLastFocus = tab;
-    fbCard = tab.closest(".card");
+    fbCard = tab.closest(".card, .ocard");
     document.documentElement.classList.add("fb-open");
     fbLayer = document.createElement("div");
     fbLayer.className = "fb-layer";
     var head = '<div class="fb-head"><span class="fb-stamp">Feedback</span>' +
-      '<div class="fb-for"><b>' + esc(r.label) + " · " + esc(r.title || p.title) + "</b><span>For " + esc(r.who) + " · " + esc(r.date) + "</span></div></div>";
+      '<div class="fb-for"><b>' + esc(r.label) + " · " + esc(r.title || p.title) + "</b><span>" + (r.who ? "For " + esc(r.who) + " · " : "") + "Latest " + esc(fmtDate(r.latest)) + " · newest first</span></div></div>";
     var front = '<div class="fb-face fb-front" aria-hidden="false">' + head +
-      '<h3 class="fb-h good">Working well</h3><ul class="fb-good">' + r.good.map(function (g) { return "<li>" + cHtml(g, r) + "</li>"; }).join("") + "</ul>" +
+      '<h3 class="fb-h good">Working well</h3><ul class="fb-good">' + (r.good.length ? r.good.map(function (c) { return "<li>" + cHtml(c) + "</li>"; }).join("") : '<li class="fb-none">Nothing here yet.</li>') + "</ul>" +
       '<button class="fb-turn" data-turn="1">Turn over for <b>Try this and push here</b> →</button></div>';
     var back = '<div class="fb-face fb-back" aria-hidden="true">' + head +
-      '<h3 class="fb-h push">Try this and push here</h3><ol class="fb-push">' + r.push.map(function (g) { return "<li>" + cHtml(g, r) + "</li>"; }).join("") + "</ol>" +
-      (r.pushNote ? '<p class="fb-pnote">' + cHtml(r.pushNote, r) + "</p>" : "") +
+      '<h3 class="fb-h push">Try this and push here</h3><ol class="fb-push">' + r.push.map(function (c) { return "<li>" + cHtml(c) + "</li>"; }).join("") + "</ol>" +
+      r.notes.map(function (c) { return '<p class="fb-pnote">' + cHtml(c) + "</p>"; }).join("") +
       '<button class="fb-turn" data-turn="0">← Turn back to <b>Working well</b></button></div>';
     fbLayer.innerHTML = '<div class="fb-backdrop"></div>' +
       '<div class="fb-sheet" role="dialog" aria-modal="true" aria-label="Feedback on ' + esc(r.label) + '">' +
@@ -179,18 +206,19 @@
     copyBtn.onclick = function () { copyText(fbText(p, r), copyBtn); };
     fbLayer.querySelector(".fb-front .fb-turn").focus();
   }
-  if (grid) {
-    grid.addEventListener("click", function (e) {
+  [grid, document.getElementById("otherGroups")].forEach(function (box) {
+    if (!box) return;
+    box.addEventListener("click", function (e) {
       var t = e.target.closest(".fb-tab");
       if (!t) return;
       e.preventDefault(); e.stopPropagation();
       openFb(t.getAttribute("data-fb"), t);
     });
-    grid.addEventListener("keydown", function (e) {
+    box.addEventListener("keydown", function (e) {
       var t = e.target.closest && e.target.closest(".fb-tab");
       if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openFb(t.getAttribute("data-fb"), t); }
     });
-  }
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeFb(); });
   window.addEventListener("resize", closeFb);
 
@@ -237,6 +265,7 @@
     return '<a class="ocard' + (isLink ? " is-link" : "") + '" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
       '<div class="othumb">' + (o.thumb ? '<img loading="lazy" src="' + esc(o.thumb) + '" alt="">' : '<span class="big">' + (o.emoji ? '<span class="emo">' + esc(o.emoji) + "</span>" : "") + esc(o.title) + "</span>") +
         '<span class="badge">' + esc(badge) + "</span></div>" +
+      (FB[o.id] ? '<span class="fb-tab" role="button" tabindex="0" data-fb="' + esc(o.id) + '" aria-label="Read feedback on ' + esc(o.title) + '">Feedback</span>' : "") +
       '<div class="meta">' +
         (o.cat ? '<div class="pg">' + esc(o.cat) + "</div>" : "") +
         '<div class="tt">' + esc(o.title) + "</div>" +

@@ -389,7 +389,7 @@ body[data-mode="other"] .other-section { margin-top: 10px; border-top: 0; }
 .ocard.note-card .othumb .big .emo { font-size: 32px; margin-bottom: 6px; }
 
 /* ---------- Feedback: tab on the page card + paper sheet ---------- */
-.card { position: relative; }
+.card, .ocard { position: relative; }
 .fb-tab {
   position: absolute; top: 40px; right: -4px; z-index: 2;
   font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: 13px;
@@ -404,8 +404,9 @@ body[data-mode="other"] .other-section { margin-top: 10px; border-top: 0; }
 .chip-fb[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); }
 
 html.fb-open { overflow: hidden; }
-.card.fb-lift { z-index: 61; transform: scale(1.03); border-color: var(--yellow); box-shadow: 0 0 0 3px var(--yellow), 0 18px 40px rgba(0,0,0,.6); }
-.card.fb-lift .fb-tab { visibility: hidden; }
+.card.fb-lift, .ocard.fb-lift { z-index: 61; transform: scale(1.03); border-color: var(--yellow); box-shadow: 0 0 0 3px var(--yellow), 0 18px 40px rgba(0,0,0,.6); }
+.fb-lift .fb-tab { visibility: hidden; }
+.fb-none { list-style: none; color: #9a9385; font-style: italic; }
 .fb-layer { display: contents; }
 .fb-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(5,6,8,.72); backdrop-filter: blur(2px); pointer-events: auto; animation: fbFade .2s ease; }
 .fb-sheet {

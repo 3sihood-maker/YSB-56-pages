@@ -62,13 +62,11 @@ Guides and papers live in `files/`, with thumbnails in `others/thumbs/doc-*.jpg`
 
 ## Feedback
 
-Si's feedback lives in `assets/feedback.js`. Each round names the pages it belongs to, who made the prototype, and two lists: **good** ("Working well") and **push** ("Try this and push here").
+Feedback lives in `assets/feedback.js`, as rounds of comments. Each round names the pages it belongs to and has two lists: **good** ("Working well") and **push** ("Try this and push here").
 
-Pages with feedback get a yellow **Feedback** tab on their card on the home page, and a **Feedback** filter chip shows just those pages. Tapping the tab opens a sheet of paper beside the card: Working well on the front, and Try this and push here on the back (tap **Turn over**). **Copy this text** copies both sides, plus the prototype link and a question, ready to paste into Claude for its thoughts.
+Pages with feedback get a yellow **Feedback** tab on their card on the home page (Other prototypes cards can have one too), and a **Feedback** filter chip shows just those pages. Tapping the tab opens a sheet of paper beside the card: Working well on the front, and Try this and push here on the back (tap **Turn over**). All the rounds for a page are merged onto one sheet, newest comments first, and each comment ends with a faint name and date, like (Pen, Tue 8 Dec). **Copy this text** copies both sides, plus the prototype link and a question, ready to paste into Claude for its thoughts.
 
-Each comment ends with a faint name, such as (Si). A plain comment takes the round's `from` name. To add someone else's comment to the same sheet, write it as `{ "text": "Their comment", "by": "Jane" }`.
-
-To add a new round, add another `{ }` block at the top of the list in `feedback.js` (newest first).
+A comment is plain text, which takes the round's `from` and `on` (date as YYYY-MM-DD), or `{ "text": "The comment", "by": "Jane", "on": "2026-12-09" }`. To add more feedback, add another `{ }` round for the page.
 
 ## Viewing
 
