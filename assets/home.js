@@ -27,6 +27,12 @@
       '<i class="a" style="width:' + (nAssignedOnly / total * 100) + '%"></i>';
   }
 
+  // ---------- feedback rounds, by page ----------
+  var FB = {};
+  (window.YSB_FEEDBACK || []).forEach(function (r) {
+    (r.pages || []).forEach(function (id) { (FB[id] = FB[id] || []).push(r); });
+  });
+
   // ---------- the 56 pages ----------
   var grid = document.getElementById("grid");
   var filter = "all";
@@ -39,6 +45,7 @@
         '<span class="badge">' + (s === "proto" ? (isLink ? "On Claude ↗" : "Prototype") : "Print") + "</span>" +
         (nv > 1 ? '<span class="badge multi">' + nv + " versions</span>" : "") +
       "</div>" +
+      (FB[p.id] ? '<span class="fb-tab" role="button" tabindex="0" data-fb="' + esc(p.id) + '" aria-label="Read Si\u2019s feedback on ' + esc(p.label) + '">Feedback</span>' : "") +
       '<div class="meta">' +
         '<div class="pg">' + esc(p.label) + "</div>" +
         '<div class="tt">' + esc(p.title) + "</div>" +
@@ -50,7 +57,7 @@
     if (!grid) return;
     var list = PAGES.filter(function (p) {
       var s = status(p);
-      return filter === "all" || (filter === "assigned" ? !!p.assigned : s === filter);
+      return filter === "all" || (filter === "feedback" ? !!FB[p.id] : filter === "assigned" ? !!p.assigned : s === filter);
     });
     grid.innerHTML = list.length ? list.map(pageCard).join("") : '<p class="empty">Nothing here yet.</p>';
   }
@@ -62,6 +69,126 @@
     };
   });
   renderPages();
+
+  // ---------- feedback sheet (pops up beside the page card) ----------
+  var fbLayer = null, fbCard = null, fbLastFocus = null;
+  function protoLink(p, r) {
+    if (r.prototype) return r.prototype;
+    var v = Array.isArray(p.prototype) ? p.prototype[0] : null;
+    var u = v ? (v.link || v.src) : (p.prototype || p.link || "");
+    if (u && !/^https?:/.test(u)) u = new URL(u, location.href).href;
+    return u || new URL("pages/" + p.id + ".html", location.href).href;
+  }
+  function fbText(p, r) {
+    var lines = [
+      "Feedback from " + r.from + " (" + r.date + ") on my YSB prototype: " + r.label + " – " + (r.title || p.title) + " (" + r.who + ")",
+      "Prototype: " + protoLink(p, r),
+      "",
+      "WORKING WELL"
+    ];
+    r.good.forEach(function (g) { lines.push("- " + g); });
+    lines.push("", "TRY THIS AND PUSH HERE");
+    r.push.forEach(function (g, i) { lines.push((i + 1) + ". " + g); });
+    if (r.pushNote) lines.push("", r.pushNote);
+    lines.push("", "What are your thoughts on this feedback? Which points would you tackle first, and how would you change my prototype to apply them?");
+    return lines.join("\n");
+  }
+  function copyText(t, btn) {
+    function done(ok) {
+      btn.classList.toggle("ok", ok);
+      btn.querySelector("b").textContent = ok ? "Copied ✓" : "Couldn’t copy. Select the text instead";
+      setTimeout(function () { btn.classList.remove("ok"); btn.querySelector("b").textContent = "Copy this text"; }, 2200);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
+    else fallback();
+  }
+  function closeFb() {
+    if (!fbLayer) return;
+    fbLayer.remove(); fbLayer = null;
+    if (fbCard) fbCard.classList.remove("fb-lift"); fbCard = null;
+    document.documentElement.classList.remove("fb-open");
+    if (fbLastFocus) fbLastFocus.focus();
+  }
+  function placeSheet(sheet, card) {
+    var vw = window.innerWidth, vh = window.innerHeight, gap = 16, m = 12;
+    if (vw < 700) { sheet.classList.add("centred"); return; }
+    var r = card.getBoundingClientRect();
+    var w = Math.min(460, vw - 2 * m);
+    sheet.style.width = w + "px";
+    var left = r.right + gap + w <= vw - m ? r.right + gap : (r.left - gap - w >= m ? r.left - gap - w : (vw - w) / 2);
+    var h = sheet.offsetHeight;
+    var top = Math.max(m, Math.min(r.top, vh - h - m));
+    sheet.style.left = left + "px"; sheet.style.top = top + "px";
+    sheet.classList.add(left > r.left ? "from-left" : "from-right");
+  }
+  function openFb(id, tab) {
+    closeFb();
+    var p = PAGES.filter(function (x) { return x.id === id; })[0];
+    var rounds = FB[id]; if (!p || !rounds) return;
+    var r = rounds[0];
+    fbLastFocus = tab;
+    fbCard = tab.closest(".card");
+    document.documentElement.classList.add("fb-open");
+    fbLayer = document.createElement("div");
+    fbLayer.className = "fb-layer";
+    var head = '<div class="fb-head"><span class="fb-stamp">Feedback</span>' +
+      '<div class="fb-for"><b>' + esc(r.label) + " · " + esc(r.title || p.title) + "</b><span>For " + esc(r.who) + " · from " + esc(r.from) + " · " + esc(r.date) + "</span></div></div>";
+    var front = '<div class="fb-face fb-front" aria-hidden="false">' + head +
+      '<h3 class="fb-h good">Working well</h3><ul class="fb-good">' + r.good.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" +
+      '<button class="fb-turn" data-turn="1">Turn over for <b>Try this and push here</b> →</button></div>';
+    var back = '<div class="fb-face fb-back" aria-hidden="true">' + head +
+      '<h3 class="fb-h push">Try this and push here</h3><ol class="fb-push">' + r.push.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ol>" +
+      (r.pushNote ? '<p class="fb-pnote">' + esc(r.pushNote) + "</p>" : "") +
+      '<button class="fb-turn" data-turn="0">← Turn back to <b>Working well</b></button></div>';
+    fbLayer.innerHTML = '<div class="fb-backdrop"></div>' +
+      '<div class="fb-sheet" role="dialog" aria-modal="true" aria-label="Feedback on ' + esc(r.label) + '">' +
+        '<button class="fb-close" aria-label="Close">×</button>' +
+        '<div class="fb-flip"><div class="fb-inner">' + front + back + "</div></div>" +
+        '<div class="fb-foot"><button class="fb-copy">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><b>Copy this text</b></button>' +
+          '<p class="fb-tip">Copies both sides. Paste it into Claude (with your prototype open in the same chat) and ask for its thoughts.</p></div>' +
+      "</div>";
+    document.body.appendChild(fbLayer);
+    if (fbCard) fbCard.classList.add("fb-lift");
+    var sheet = fbLayer.querySelector(".fb-sheet");
+    placeSheet(sheet, fbCard || tab);
+    fbLayer.querySelector(".fb-backdrop").onclick = closeFb;
+    fbLayer.querySelector(".fb-close").onclick = closeFb;
+    Array.prototype.forEach.call(fbLayer.querySelectorAll(".fb-turn"), function (b) {
+      b.onclick = function () {
+        var back = b.getAttribute("data-turn") === "1";
+        sheet.classList.toggle("turned", back);
+        fbLayer.querySelector(".fb-front").setAttribute("aria-hidden", String(back));
+        fbLayer.querySelector(".fb-back").setAttribute("aria-hidden", String(!back));
+        var other = fbLayer.querySelector(back ? ".fb-back .fb-turn" : ".fb-front .fb-turn");
+        setTimeout(function () { other.focus(); }, 350);
+      };
+    });
+    var copyBtn = fbLayer.querySelector(".fb-copy");
+    copyBtn.onclick = function () { copyText(fbText(p, r), copyBtn); };
+    fbLayer.querySelector(".fb-front .fb-turn").focus();
+  }
+  if (grid) {
+    grid.addEventListener("click", function (e) {
+      var t = e.target.closest(".fb-tab");
+      if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      openFb(t.getAttribute("data-fb"), t);
+    });
+    grid.addEventListener("keydown", function (e) {
+      var t = e.target.closest && e.target.closest(".fb-tab");
+      if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openFb(t.getAttribute("data-fb"), t); }
+    });
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeFb(); });
+  window.addEventListener("resize", closeFb);
 
   // ---------- other prototypes, grouped ----------
   var otherEl = document.getElementById("otherGroups");

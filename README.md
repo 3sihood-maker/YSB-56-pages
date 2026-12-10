@@ -60,6 +60,14 @@ Shown under the 56 pages on the home page (and on `other.html`), in three groups
 
 Guides and papers live in `files/`, with thumbnails in `others/thumbs/doc-*.jpg`, and are listed in `YSB_OTHER` (group `"files"`) in `assets/data.js`. Each has `read` (opens in the browser; Word files have a PDF copy for this), `download` (the original file) and a `note` used as the quick summary. Documents aren't counted as prototypes; the Sweet Spot app is.
 
+## Feedback
+
+Si's feedback lives in `assets/feedback.js`. Each round names the pages it belongs to, who made the prototype, and two lists: **good** ("Working well") and **push** ("Try this and push here").
+
+Pages with feedback get a yellow **Feedback** tab on their card on the home page, and a **Feedback** filter chip shows just those pages. Tapping the tab opens a sheet of paper beside the card: Working well on the front, and Try this and push here on the back (tap **Turn over**). **Copy this text** copies both sides, plus the prototype link and a question, ready to paste into Claude for its thoughts.
+
+To add a new round, add another `{ }` block at the top of the list in `feedback.js` (newest first).
+
 ## Viewing
 
 - Bottom bar: Home, Previous, jump-to-page menu, Next, Other prototypes, and the phone-frame toggle.
