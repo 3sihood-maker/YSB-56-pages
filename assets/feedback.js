@@ -6,9 +6,12 @@
      pages     : the page ids it belongs to, e.g. ["12"] or ["54","55"]
      label     : how the pages are named on the sheet, e.g. "Pages 54 & 55"
      who       : who made the prototype
-     from, date: who gave the feedback and when
+     from      : who gave the feedback; shown faintly after each comment, e.g. (Si)
+     date      : when
      good      : "Working well" points (front of the sheet)
      push      : "Try this and push here" points (back of the sheet, numbered)
+                 To add someone else's comment, write it as
+                 { "text": "Their comment", "by": "Jane" } instead of plain text.
      title     : optional title for the sheet (otherwise the page's title)
      pushNote  : optional closing line under the numbered points
      prototype : optional link to the version the feedback is about

@@ -457,6 +457,7 @@ html.fb-open { overflow: hidden; }
 .fb-good li, .fb-push li { margin: 0 0 9px; }
 .fb-good li::marker { color: #2f7d1e; }
 .fb-push li::marker { color: #c4520f; font-weight: 800; }
+.fb-by { color: #9a9385; font-size: 13px; font-style: normal; font-weight: 600; white-space: nowrap; }
 .fb-pnote { margin: 0 0 14px; font-size: 14px; font-style: italic; color: #4c473e; }
 .fb-turn {
   display: block; width: 100%; margin-top: auto; padding: 11px 12px; border-radius: 10px; cursor: pointer;

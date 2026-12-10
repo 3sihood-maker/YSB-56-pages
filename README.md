@@ -66,6 +66,8 @@ Si's feedback lives in `assets/feedback.js`. Each round names the pages it belon
 
 Pages with feedback get a yellow **Feedback** tab on their card on the home page, and a **Feedback** filter chip shows just those pages. Tapping the tab opens a sheet of paper beside the card: Working well on the front, and Try this and push here on the back (tap **Turn over**). **Copy this text** copies both sides, plus the prototype link and a question, ready to paste into Claude for its thoughts.
 
+Each comment ends with a faint name, such as (Si). A plain comment takes the round's `from` name. To add someone else's comment to the same sheet, write it as `{ "text": "Their comment", "by": "Jane" }`.
+
 To add a new round, add another `{ }` block at the top of the list in `feedback.js` (newest first).
 
 ## Viewing

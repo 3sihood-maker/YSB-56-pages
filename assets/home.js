@@ -79,17 +79,21 @@
     if (u && !/^https?:/.test(u)) u = new URL(u, location.href).href;
     return u || new URL("pages/" + p.id + ".html", location.href).href;
   }
+  // a comment is "text" (by the round's "from") or { text: "...", by: "Name" }
+  function cText(c) { return typeof c === "string" ? c : c.text; }
+  function cBy(c, r) { return (typeof c === "string" ? "" : c.by) || r.from || ""; }
+  function cHtml(c, r) { var by = cBy(c, r); return esc(cText(c)) + (by ? ' <span class="fb-by">(' + esc(by) + ")</span>" : ""); }
   function fbText(p, r) {
     var lines = [
-      "Feedback from " + r.from + " (" + r.date + ") on my YSB prototype: " + r.label + " – " + (r.title || p.title) + " (" + r.who + ")",
+      "Feedback (" + r.date + ") on my YSB prototype: " + r.label + " – " + (r.title || p.title) + " (" + r.who + ")",
       "Prototype: " + protoLink(p, r),
       "",
       "WORKING WELL"
     ];
-    r.good.forEach(function (g) { lines.push("- " + g); });
+    r.good.forEach(function (g) { lines.push("- " + cText(g) + (cBy(g, r) ? " (" + cBy(g, r) + ")" : "")); });
     lines.push("", "TRY THIS AND PUSH HERE");
-    r.push.forEach(function (g, i) { lines.push((i + 1) + ". " + g); });
-    if (r.pushNote) lines.push("", r.pushNote);
+    r.push.forEach(function (g, i) { lines.push((i + 1) + ". " + cText(g) + (cBy(g, r) ? " (" + cBy(g, r) + ")" : "")); });
+    if (r.pushNote) lines.push("", cText(r.pushNote) + (cBy(r.pushNote, r) ? " (" + cBy(r.pushNote, r) + ")" : ""));
     lines.push("", "What are your thoughts on this feedback? Which points would you tackle first, and how would you change my prototype to apply them?");
     return lines.join("\n");
   }
@@ -139,13 +143,13 @@
     fbLayer = document.createElement("div");
     fbLayer.className = "fb-layer";
     var head = '<div class="fb-head"><span class="fb-stamp">Feedback</span>' +
-      '<div class="fb-for"><b>' + esc(r.label) + " · " + esc(r.title || p.title) + "</b><span>For " + esc(r.who) + " · from " + esc(r.from) + " · " + esc(r.date) + "</span></div></div>";
+      '<div class="fb-for"><b>' + esc(r.label) + " · " + esc(r.title || p.title) + "</b><span>For " + esc(r.who) + " · " + esc(r.date) + "</span></div></div>";
     var front = '<div class="fb-face fb-front" aria-hidden="false">' + head +
-      '<h3 class="fb-h good">Working well</h3><ul class="fb-good">' + r.good.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" +
+      '<h3 class="fb-h good">Working well</h3><ul class="fb-good">' + r.good.map(function (g) { return "<li>" + cHtml(g, r) + "</li>"; }).join("") + "</ul>" +
       '<button class="fb-turn" data-turn="1">Turn over for <b>Try this and push here</b> →</button></div>';
     var back = '<div class="fb-face fb-back" aria-hidden="true">' + head +
-      '<h3 class="fb-h push">Try this and push here</h3><ol class="fb-push">' + r.push.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ol>" +
-      (r.pushNote ? '<p class="fb-pnote">' + esc(r.pushNote) + "</p>" : "") +
+      '<h3 class="fb-h push">Try this and push here</h3><ol class="fb-push">' + r.push.map(function (g) { return "<li>" + cHtml(g, r) + "</li>"; }).join("") + "</ol>" +
+      (r.pushNote ? '<p class="fb-pnote">' + cHtml(r.pushNote, r) + "</p>" : "") +
       '<button class="fb-turn" data-turn="0">← Turn back to <b>Working well</b></button></div>';
     fbLayer.innerHTML = '<div class="fb-backdrop"></div>' +
       '<div class="fb-sheet" role="dialog" aria-modal="true" aria-label="Feedback on ' + esc(r.label) + '">' +
